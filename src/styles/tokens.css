@@ -1,0 +1,183 @@
+/* DEVCARD Design Tokens
+ * Dark theme is the default; light theme follows the system preference.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Core palette (dark default) */
+  --bg-base: #0B1020;
+  --bg-end: #1D2748;
+  --surface: #121A2E;
+  --surface-subtle: #162038;
+  --surface-hover: #1A2642;
+  --surface-active: #1E2C4D;
+  --surface-input: #0E1526;
+
+  --text-primary: #EAF0FF;
+  --text-muted: #9AA8C7;
+  --text-inverse: #0B1020;
+
+  --accent: #7CB7F2;
+  --accent-hover: #97C7F6;
+  --accent-press: #65A4E5;
+  --accent-soft: rgba(124, 183, 242, 0.14);
+  --accent-ring: rgba(124, 183, 242, 0.42);
+
+  /* Semantic feedback (contrast-checked >= 4.5:1 on --surface) */
+  --error-text: #F8A5A5;
+  --error-bg: rgba(248, 165, 165, 0.08);
+  --error-border: rgba(248, 165, 165, 0.42);
+
+  --warn-text: #F4C983;
+  --warn-bg: rgba(244, 201, 131, 0.08);
+  --warn-border: rgba(244, 201, 131, 0.42);
+
+  /* Hairlines & input boundaries (>= 3:1 contrast for inputs) */
+  --border-divider: rgba(154, 168, 199, 0.16);
+  --border-input: #5D6F96;        /* 3.45:1 on #121A2E, 3.77:1 on #0B1020 */
+  --border-input-hover: #7588B0;
+  --border-selected: rgba(124, 183, 242, 0.55);
+
+  /* Avatar / content image inset outline */
+  --img-outline: oklch(1 0 0 / 0.1);
+
+  /* 9-stop cubic ease-in-out gradient: deep navy -> indigo-slate */
+  --bg-gradient: linear-gradient(
+    145deg,
+    #0B1020 0.0%,
+    #0B1020 12.5%,
+    #0C1123 25.0%,
+    #0F1528 37.5%,
+    #141C34 50.0%,
+    #192240 62.5%,
+    #1C2646 75.0%,
+    #1D2748 87.5%,
+    #1D2748 100.0%
+  );
+
+  /* Layered, soft, blue-tinted shadows (used with border: 1px solid transparent) */
+  --shadow-ring: 0 0 0 1px rgba(154, 184, 240, 0.13);
+  --shadow-card:
+    0 0 0 1px rgba(154, 184, 240, 0.12),
+    0 18px 42px -18px rgba(4, 9, 28, 0.72),
+    0 6px 16px -6px rgba(8, 18, 46, 0.55),
+    inset 0 1px 0 rgba(234, 240, 255, 0.05);
+  --shadow-panel:
+    0 0 0 1px rgba(154, 184, 240, 0.11),
+    0 14px 32px -16px rgba(4, 9, 28, 0.65),
+    0 4px 12px -4px rgba(8, 18, 46, 0.45),
+    inset 0 1px 0 rgba(234, 240, 255, 0.04);
+  --shadow-menu:
+    0 0 0 1px rgba(154, 184, 240, 0.18),
+    0 16px 36px -12px rgba(4, 9, 28, 0.8),
+    0 4px 12px -2px rgba(8, 18, 46, 0.58);
+  --shadow-control:
+    0 1px 2px rgba(4, 9, 28, 0.42),
+    0 4px 12px -4px rgba(11, 22, 54, 0.48);
+
+  /* Skeleton shimmer */
+  --skeleton-base: rgba(154, 168, 199, 0.13);
+  --skeleton-highlight: rgba(154, 168, 199, 0.23);
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Nested radii: outer = inner + padding + border width */
+  --radius-control-inner: 8px;
+  --search-pad: 6px;
+  --search-border: 1px;
+  --radius-search-outer: calc(var(--radius-control-inner) + var(--search-pad) + var(--search-border)); /* 15px */
+
+  --radius-option-inner: 7px;
+  --menu-pad: 6px;
+  --menu-border: 1px;
+  --radius-menu-outer: calc(var(--radius-option-inner) + var(--menu-pad) + var(--menu-border)); /* 14px */
+
+  --radius-card: 18px;
+  --radius-avatar: 14px;
+  --radius-bar: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-med: 200ms;
+
+  /* Layout */
+  --container-max: 1120px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+
+    --bg-base: #F1F5FC;
+    --bg-end: #DDE6F5;
+    --surface: #FFFFFF;
+    --surface-subtle: #F4F7FC;
+    --surface-hover: #EAF0FA;
+    --surface-active: #DFE8F7;
+    --surface-input: #FFFFFF;
+
+    --text-primary: #0F172A;
+    --text-muted: #475573;          /* 7.46:1 on #FFFFFF, 6.82:1 on #F1F5FC */
+    --text-inverse: #FFFFFF;
+
+    --accent: #1B5EA6;              /* 6.57:1 on #FFFFFF, 6.01:1 on #F1F5FC */
+    --accent-hover: #164E8A;
+    --accent-press: #124072;
+    --accent-soft: rgba(27, 94, 166, 0.1);
+    --accent-ring: rgba(27, 94, 166, 0.35);
+
+    --error-text: #B42318;          /* 6.57:1 on #FFFFFF */
+    --error-bg: rgba(180, 35, 24, 0.06);
+    --error-border: rgba(180, 35, 24, 0.34);
+
+    --warn-text: #9A5B08;           /* 5.42:1 on #FFFFFF */
+    --warn-bg: rgba(154, 91, 8, 0.07);
+    --warn-border: rgba(154, 91, 8, 0.36);
+
+    --border-divider: rgba(27, 46, 86, 0.12);
+    --border-input: #6E7E9C;        /* 4.10:1 on #FFFFFF, 3.75:1 on #F1F5FC */
+    --border-input-hover: #4F6080;
+    --border-selected: rgba(27, 94, 166, 0.48);
+
+    --img-outline: oklch(0 0 0 / 0.1);
+
+    /* 9-stop cubic ease-in-out gradient */
+    --bg-gradient: linear-gradient(
+      145deg,
+      #F1F5FC 0.0%,
+      #F1F5FC 12.5%,
+      #F0F4FC 25.0%,
+      #EDF2FB 37.5%,
+      #E7EEF9 50.0%,
+      #E1E9F6 62.5%,
+      #DEE7F5 75.0%,
+      #DDE6F5 87.5%,
+      #DDE6F5 100.0%
+    );
+
+    --shadow-ring: 0 0 0 1px rgba(27, 54, 108, 0.09);
+    --shadow-card:
+      0 0 0 1px rgba(27, 54, 108, 0.08),
+      0 18px 36px -20px rgba(18, 42, 92, 0.18),
+      0 6px 14px -8px rgba(18, 42, 92, 0.1);
+    --shadow-panel:
+      0 0 0 1px rgba(27, 54, 108, 0.08),
+      0 12px 28px -18px rgba(18, 42, 92, 0.16),
+      0 4px 10px -6px rgba(18, 42, 92, 0.09);
+    --shadow-menu:
+      0 0 0 1px rgba(27, 54, 108, 0.12),
+      0 16px 32px -12px rgba(18, 42, 92, 0.22),
+      0 4px 10px -4px rgba(18, 42, 92, 0.1);
+    --shadow-control:
+      0 1px 2px rgba(18, 42, 92, 0.12),
+      0 4px 10px -4px rgba(18, 42, 92, 0.16);
+
+    --skeleton-base: rgba(27, 46, 86, 0.08);
+    --skeleton-highlight: rgba(27, 46, 86, 0.14);
+  }
+}
